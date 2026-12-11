@@ -1,0 +1,326 @@
+mode: rule
+keep-alive-interval: 30
+find-process-mode: off
+external-controller: 127.0.0.1:9090
+secret: ""
+allow-lan: true
+mixed-port: 7890
+bind-address: '*'
+ipv6: true
+unified-delay: true
+tcp-concurrent: true
+log-level: silent
+global-ua: clash.meta
+
+# Geo settings
+geodata-mode: false
+geox-url:
+  geoip: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat"
+  geosite: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat"
+geo-auto-update: true
+geo-update-interval: 24
+
+# Profile persistence
+profile:
+  store-selected: true
+  store-fake-ip: true
+
+# Traffic sniffing
+sniffer:
+  enable: true
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
+  skip-domain:
+    - "+.push.apple.com"
+
+# TUN mode settings
+tun:
+  enable: true
+  stack: mixed
+  dns-hijack:
+    - "any:53"
+    - "tcp://any:53"
+  auto-route: true
+  auto-detect-interface: true
+
+# DNS
+dns:
+  enable: true
+  ipv6: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - geosite:private
+    - geosite:category-ru
+    - "*.lan"
+    - "*.local"
+    - "*.arpa"
+    - "*.msftncsi.com"
+    - www.msftconnecttest.com
+    - "*.ntp.org"
+    - time.windows.com
+    - time.apple.com
+    - +.push.apple.com
+    - +.pub.3gppnetwork.org
+  use-hosts: true
+  respect-rules: true
+  default-nameserver:
+    - 1.1.1.1
+    - 8.8.8.8
+  nameserver:
+    - https://cloudflare-dns.com/dns-query
+    - https://dns.google/dns-query
+  nameserver-policy:
+    "geosite:category-ir":
+      - system
+    "geosite:geolocation-!cn":
+      - https://cloudflare-dns.com/dns-query#proxy=Proxy-Select
+      - https://dns.google/dns-query#proxy=Proxy-Select
+  proxy-server-nameserver:
+    - system
+    - 1.1.1.1
+
+proxy-groups:
+
+  # 1. Главная группа Adblock
+  - name: AdBlock-Mode
+    type: select
+    icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Hijacking.png"
+    proxies:
+      - AdBlock-ON
+      - AdBlock-OFF
+
+  # 2. Подгруппа для включения Adblock
+  - name: AdBlock-ON
+    type: select
+    hidden: true # Скрывает группу из общего списка, чтобы не захламлять экран
+    icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Static_1.png"
+    proxies:
+      - REJECT
+
+  # 3. Подгруппа для выключения Adblock
+  - name: AdBlock-OFF
+    type: select
+    hidden: true
+    icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Reject.png"
+    proxies:
+      - DIRECT
+
+  # Авто выборка прокси для Телеграм с тестом скорости пакета 200кб
+  - name: TG-Auto
+    type: url-test
+    icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png"
+    use:
+      - free-tg-1
+      - free-tg-2
+      - free-tg-3
+    url: https://speed.cloudflare.com/__down?bytes=30000
+    interval: 900
+    tolerance: 15
+    max-failed-times: 1
+    lazy: false
+
+  # Вкл/Выкл AI сервисов
+  - name: AI-Select
+    type: select
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/OpenAI.png
+    proxies:
+      - DIRECT
+      - Proxy-Select
+      - Endpoint-Manual
+      - Endpoint-Failover
+
+  # Выбор поведения туннеля (Авто, ручной, до талого)
+  - name: Proxy-Select
+    type: select
+    icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Static.png"
+    proxies: [Endpoint-Auto, Endpoint-Manual, Endpoint-Failover, DIRECT]
+
+  # Группа с Авто-режим
+  - name: Endpoint-Auto
+    type: url-test
+    icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Auto.png"
+    url: https://cloudflare.com
+    interval: 300
+    tolerance: 30
+    use:
+      - masque-sub
+  # Группа с Ручным режимом
+  - name: Endpoint-Manual
+    type: select
+    use:
+      - masque-sub
+    icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Direct.png"
+ # Группа с авто-режимом с удержанием сервера до талого
+  - name: Endpoint-Failover
+    type: fallback
+    url: https://cloudflare.com
+    interval: 300
+    use:
+      - masque-sub
+    icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Available.png"
+    
+proxy-providers:
+      # Моя подписка на гитхабе https://gist.github.com/Fastro/7b38bf3f254cf6cd5524f48d7dcdd65d
+  masque-sub:
+    type: http
+    url: "https://gist.githubusercontent.com/Fastro/7b38bf3f254cf6cd5524f48d7dcdd65d/raw/gistfile1.txt"
+    path: ./masque-sub.yaml
+    interval: 86400
+    health-check:
+      enable: false
+      # Подписка №1
+  free-tg-1:
+    override:
+      dialer-proxy: Proxy-Select
+      global-client-fingerprint: chrome
+    type: http
+    url: "https://github.com/Au1rxx/free-vpn-subscriptions/raw/main/output/clash.yaml"
+    interval: 3600
+    path: ./free-tg-1.yaml
+    health-check:
+      enable: false
+      # Подписка №2
+  free-tg-2:
+    override:
+      dialer-proxy: Proxy-Select
+      global-client-fingerprint: chrome
+    type: http
+    url: "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/refs/heads/main/all/clash.yaml"
+    interval: 3600
+    path: ./free-tg-2.yaml
+    filter: "^(NL|DE|FI|PL|GB|SE|FR).*@Raydikalx"
+    exclude-filter: "(?i)vless|vmess"
+    health-check:
+      enable: false
+      interval: 300
+      url: https://telegram.org
+      # Подписка №3
+  free-tg-3:
+    override:
+      dialer-proxy: Proxy-Select
+      global-client-fingerprint: chrome
+    type: http
+    url: "https://raw.githubusercontent.com/igareck/vpn-configs-for-russia/refs/heads/main/BLACK_SS%2BAll_RUS.txt"
+    interval: 3600
+    path: ./free-tg-3.yaml
+    health-check:
+      enable: false
+
+        # Правила маршрутизации
+rules:
+  # Вкл/выкл прямого туннеля для AI
+  - DOMAIN-SUFFIX,gemini.google.com,AI-Select
+  - DOMAIN-SUFFIX,generativelanguage.googleapis.com,AI-Select
+  - DOMAIN-SUFFIX,aisandbox-pa.googleapis.com,AI-Select
+  - DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com,AI-Select
+
+  # прямой торрент трафик 
+  - PROCESS-NAME,com.utorrent.client,DIRECT
+  - DOMAIN-KEYWORD,announce,DIRECT
+  - DST-PORT,6881-6889,DIRECT
+
+  
+  # Блокировщики рекламы
+  - GEOSITE,category-ads-all,AdBlock-Mode
+  - RULE-SET,bld-agregator,AdBlock-Mode
+  - RULE-SET,oisd_big,AdBlock-Mode
+  - RULE-SET,oisd_nsfw_big,AdBlock-Mode
+  # Гитхаб через впн
+  - DOMAIN-SUFFIX,githubusercontent.com,Proxy-Select
+  - DOMAIN-SUFFIX,github.com,Proxy-Select
+    
+  # 1. Блокируем IPv6-подсети Telegram, чтобы приложение сразу шло по IPv4
+  
+  - IP-CIDR6,2001:b28:f23c::/47,REJECT
+  - IP-CIDR6,2001:b28:f23d::/48,REJECT
+  - IP-CIDR6,2001:b28:f23f::/48,REJECT
+  - IP-CIDR6,2001:67c:4e8::/48,REJECT
+
+  # 2. Направляем все IPv4-серверы Telegram в Proxy-Select (с no-resolve!)  
+  - GEOIP,TELEGRAM,TG-Auto,no-resolve
+  - IP-CIDR,149.154.160.0/20,TG-Auto,no-resolve
+  - IP-CIDR,91.108.4.0/22,TG-Auto,no-resolve
+  - IP-CIDR,91.108.8.0/22,TG-Auto,no-resolve
+  - IP-CIDR,91.108.12.0/22,TG-Auto,no-resolve
+  - IP-CIDR,91.108.16.0/22,TG-Auto,no-resolve
+  - IP-CIDR,91.108.20.0/22,TG-Auto,no-resolve
+  - IP-CIDR,91.108.56.0/22,TG-Auto,no-resolve
+  - IP-CIDR,185.76.151.0/24,TG-Auto,no-resolve
+  - IP-CIDR,95.161.64.0/20,TG-Auto,no-resolve
+
+  # Instagram и Meta
+  - GEOSITE,instagram,TG-Auto
+  - GEOSITE,facebook,TG-Auto
+  - DOMAIN-SUFFIX,instagram.com,TG-Auto
+  - DOMAIN-SUFFIX,cdninstagram.com,Proxy-Select
+  - DOMAIN-SUFFIX,fbcdn.net,Proxy-Select
+  - DOMAIN-SUFFIX,meta.com,TG-Auto
+
+  # WhatsApp (чаты, медиа и звонки)
+  - GEOSITE,whatsapp,TG-Auto
+  - GEOIP,WHATSAPP,TG-Auto,no-resolve
+  - DOMAIN-SUFFIX,whatsapp.com,TG-Auto
+  - DOMAIN-SUFFIX,whatsapp.net,TG-Auto
+  - DOMAIN-SUFFIX,wa.me,TG-Auto
+
+  # Обновления приложений напрямую (чтобы не забивать VPN и не ловить шейпер)
+  - DOMAIN-SUFFIX,gvt1.com,DIRECT
+  - DOMAIN-SUFFIX,xn--ngstr-lra8j.com,DIRECT
+
+  - GEOSITE,private,DIRECT
+  - GEOIP,private,DIRECT,no-resolve
+  - GEOIP,RU,DIRECT,no-resolve
+  # ютуб прямиком на зарубежный трафик, без ру. Тест показал что работает не всегда корректно
+  - DOMAIN-REGEX,^rr\d+---sn-.*jun.*\.googlevideo\.com$,REJECT
+  - AND,((NETWORK,UDP),(DST-PORT,443),(GEOSITE,youtube)),REJECT
+  # обход впн на русские сайты и наоборот 
+  - RULE-SET,ru-bundle,Proxy-Select
+  - RULE-SET,rknasnblock,Proxy-Select
+
+  - MATCH,Proxy-Select
+
+rule-providers:
+  ru-bundle:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://github.com/legiz-ru/mihomo-rule-sets/raw/main/ru-bundle/rule.mrs
+    path: ./ru-bundle/rule.mrs
+    interval: 86400
+
+  rknasnblock:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://github.com/legiz-ru/mihomo-rule-sets/raw/main/ru-bundle/rknasnblock.mrs
+    path: ./ru-bundle/rknasnblock.mrs
+    interval: 86400
+  oisd_big:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://github.com/legiz-ru/mihomo-rule-sets/raw/main/oisd/big.mrs
+    path: ./oisd/big.mrs
+    interval: 86400
+
+  bld-agregator:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://github.com/legiz-ru/mihomo-rule-sets/raw/main/other/bld-agregator.mrs
+    path: ./bld-agregator.mrs
+    interval: 86400
+  oisd_nsfw_big:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://github.com/legiz-ru/mihomo-rule-sets/raw/main/oisd/nsfw.mrs
+    path: ./oisd/nsfw_big.mrs
+    interval: 86400
