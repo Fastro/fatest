@@ -170,7 +170,7 @@ proxy-providers:
       # Моя подписка на гитхабе https://gist.github.com/Fastro/7b38bf3f254cf6cd5524f48d7dcdd65d
   masque-sub:
     type: http
-    url: "https://gist.githubusercontent.com/Fastro/7b38bf3f254cf6cd5524f48d7dcdd65d/raw/gistfile1.txt"
+    url: "https://cdn.jsdelivr.net/gh/Fastro/fatest@main/masque.yaml"
     path: ./masque-sub.yaml
     interval: 86400
     health-check:
