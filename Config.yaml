@@ -117,9 +117,7 @@ proxy-groups:
     type: url-test
     icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png"
     use:
-      - free-tg-1
       - free-tg-2
-      - free-tg-3
     url: https://speed.cloudflare.com/__down?bytes=30000
     interval: 900
     tolerance: 15
