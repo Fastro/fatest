@@ -15,7 +15,6 @@ proxies:
     dns: [ 1.1.1.1, 8.8.8.8 ]
     sni: chat.openai.com
     network: h2
-
   - name: "Official IPv4 | 162.159.199.2 | 443 | MASQUE Nav"
     type: masque
     server: 162.159.199.2
@@ -32,7 +31,6 @@ proxies:
     dns: [ 1.1.1.1, 8.8.8.8 ]
     sni: ws.chatgpt.com
     network: h2
-
   - name: "Official IPv4 | 162.159.198.2 | 1701 | MASQUE Nav"
     type: masque
     server: 162.159.198.2
@@ -49,7 +47,6 @@ proxies:
     dns: [ 1.1.1.1, 8.8.8.8 ]
     sni: grok.com
     network: h2
-
   - name: "Official IPv4 | 162.159.199.2 | 1701 | MASQUE Nav"
     type: masque
     server: 162.159.199.2
@@ -66,7 +63,6 @@ proxies:
     dns: [ 1.1.1.1, 8.8.8.8 ]
     sni: hcaptcha.com
     network: h2
-
   - name: "Official IPv4 | 162.159.198.134 | 4443 | MASQUE Nav"
     type: masque
     server: 162.159.198.134
@@ -83,7 +79,6 @@ proxies:
     dns: [ 1.1.1.1, 8.8.8.8 ]
     sni: grok.com
     network: h2
-
   - name: "Official IPv4 | 162.159.198.2 | 4443 | MASQUE Nav"
     type: masque
     server: 162.159.198.2
@@ -100,7 +95,6 @@ proxies:
     dns: [ 1.1.1.1, 8.8.8.8 ]
     sni: chess.com
     network: h2
-
   - name: "Official IPv4 | 162.159.198.42 | 4443 | MASQUE Nav"
     type: masque
     server: 162.159.198.42
@@ -117,7 +111,6 @@ proxies:
     dns: [ 1.1.1.1, 8.8.8.8 ]
     sni: ws.chatgpt.com
     network: h2
-
   - name: "Official IPv4 | 162.159.199.2 | 4443 | MASQUE Nav"
     type: masque
     server: 162.159.199.2
@@ -134,7 +127,6 @@ proxies:
     dns: [ 1.1.1.1, 8.8.8.8 ]
     sni: chatgpt.com
     network: h2
-
   - name: "Official IPv4 | 162.159.198.24 | 4500 | MASQUE Nav"
     type: masque
     server: 162.159.198.24
@@ -151,7 +143,6 @@ proxies:
     dns: [ 1.1.1.1, 8.8.8.8 ]
     sni: chat.openai.com
     network: h2
-
   - name: "Official IPv4 | 162.159.198.115 | 8095 | MASQUE Nav"
     type: masque
     server: 162.159.198.115
@@ -168,7 +159,6 @@ proxies:
     dns: [ 1.1.1.1, 8.8.8.8 ]
     sni: tcr9i.chat.openai.com
     network: h2
-
   - name: "Official IPv4 | 162.159.198.215 | 8095 | MASQUE Nav"
     type: masque
     server: 162.159.198.215
@@ -185,7 +175,6 @@ proxies:
     dns: [ 1.1.1.1, 8.8.8.8 ]
     sni: android.chat.openai.com
     network: h2
-
   - name: "Official IPv4 | 162.159.198.74 | 8095 | MASQUE Nav"
     type: masque
     server: 162.159.198.74
@@ -202,7 +191,6 @@ proxies:
     dns: [ 1.1.1.1, 8.8.8.8 ]
     sni: hcaptcha.com
     network: h2
-
   - name: "Official IPv4 | 162.159.199.2 | 8095 | MASQUE Nav"
     type: masque
     server: 162.159.199.2
@@ -219,7 +207,6 @@ proxies:
     dns: [ 1.1.1.1, 8.8.8.8 ]
     sni: chatgpt.com
     network: h2
-
   - name: "Official IPv4 | 162.159.198.103 | 8443 | MASQUE Nav"
     type: masque
     server: 162.159.198.103
@@ -236,7 +223,6 @@ proxies:
     dns: [ 1.1.1.1, 8.8.8.8 ]
     sni: chess.com
     network: h2
-
   - name: "Official IPv4 | 162.159.198.2 | 8443 | MASQUE Nav"
     type: masque
     server: 162.159.198.2
@@ -253,7 +239,6 @@ proxies:
     dns: [ 1.1.1.1, 8.8.8.8 ]
     sni: android.chat.openai.com
     network: h2
-
   - name: "Official IPv4 | 162.159.198.244 | 8443 | MASQUE Nav"
     type: masque
     server: 162.159.198.244
@@ -270,7 +255,6 @@ proxies:
     dns: [ 1.1.1.1, 8.8.8.8 ]
     sni: chatgpt.com
     network: h2
-
   - name: "Official IPv4 | 162.159.198.54 | 8443 | MASQUE Nav"
     type: masque
     server: 162.159.198.54
@@ -287,7 +271,6 @@ proxies:
     dns: [ 1.1.1.1, 8.8.8.8 ]
     sni: chatgpt.com
     network: h2
-
   - name: "Official IPv4 | 162.159.199.2 | 8443 | MASQUE Nav"
     type: masque
     server: 162.159.199.2
