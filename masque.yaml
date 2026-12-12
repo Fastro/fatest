@@ -367,22 +367,6 @@ proxies:
     dns: [ 1.1.1.1, 8.8.8.8 ]
     sni: tcr9i.chat.openai.com
     network: h2
-  - name: "Key #3 | Official IPv4 | 162.159.199.2 | 4443 | MASQUE Nav"
-    type: masque
-    server: 162.159.199.2
-    port: 4443
-    private-key: MHcCAQEEIPX4f7T4E77tE5n+Fke3pSySJENCbpifeBEmlURVUyJXoAoGCCqGSM49AwEHoUQDQgAEBP7DG1gjbwJSNKHUbuvhAy8crHIbqp552Y1umzei8BUPgOg8jGOc9UVubJU9mPjfqoxq92TlUorvkhug0NJPgQ==
-    public-key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==
-    ip: 172.16.0.2
-    ipv6: 2606:4700:110:8460:b46c:885e:de7b:6dff
-    uri: https://cloudflareaccess.com
-    mtu: 1280
-    udp: true
-    remote-dns-resolve: true
-    congestion-controller: bbr
-    dns: [ 1.1.1.1, 8.8.8.8 ]
-    sni: chess.com
-    network: h2
   - name: "Key #3 | Official IPv4 | 162.159.198.2 | 8095 | MASQUE Nav"
     type: masque
     server: 162.159.198.2
@@ -558,22 +542,6 @@ proxies:
     congestion-controller: bbr
     dns: [ 1.1.1.1, 8.8.8.8 ]
     sni: ws.chatgpt.com
-    network: h2
-  - name: "Key #4 | Official IPv4 | 162.159.199.2 | 8443 | MASQUE Nav"
-    type: masque
-    server: 162.159.199.2
-    port: 8443
-    private-key: MHcCAQEEIFBnTEb5JOtHlJw+BkbQC5GFpLxRR2ds4RPNsUOxDXCvoAoGCCqGSM49AwEHoUQDQgAEAMK8UPL0wxNHQVWZy6xIxnSFVwM17QR1Eom3xV/ymaJurjLVwSUz8l9azEvyoDZHnkyOthf0PYPQmKGB70mSSQ==
-    public-key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==
-    ip: 172.16.0.2
-    ipv6: 2606:4700:110:8303:a0d7:7199:82af:a700
-    uri: https://cloudflareaccess.com
-    mtu: 1280
-    udp: true
-    remote-dns-resolve: true
-    congestion-controller: bbr
-    dns: [ 1.1.1.1, 8.8.8.8 ]
-    sni: android.chat.openai.com
     network: h2
   - name: "Key #5 | Official IPv4 | 162.159.198.2 | 443 | MASQUE Nav"
     type: masque
@@ -990,22 +958,6 @@ proxies:
     congestion-controller: bbr
     dns: [ 1.1.1.1, 8.8.8.8 ]
     sni: android.chat.openai.com
-    network: h2
-  - name: "Key #7 | Official IPv4 | 162.159.199.2 | 8443 | MASQUE Nav"
-    type: masque
-    server: 162.159.199.2
-    port: 8443
-    private-key: MHcCAQEEIHoZcfwfgQMhdUaniIXPAQSnI4vsodTa1avgg5RqLmU6oAoGCCqGSM49AwEHoUQDQgAEBnT6qmej/t0cS8EX0q6Wg3Oi/E91t1/SvVayqkOzkWY9w44ijzmzWv0dr0ClP+2obgrxM5fnIhajxoNzLEeLPA==
-    public-key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==
-    ip: 172.16.0.2
-    ipv6: 2606:4700:110:860a:4de0:2f75:8646:7439
-    uri: https://cloudflareaccess.com
-    mtu: 1280
-    udp: true
-    remote-dns-resolve: true
-    congestion-controller: bbr
-    dns: [ 1.1.1.1, 8.8.8.8 ]
-    sni: tcr9i.chat.openai.com
     network: h2
   - name: "Key #8 | Official IPv4 | 162.159.198.2 | 443 | MASQUE Nav"
     type: masque
@@ -1503,54 +1455,6 @@ proxies:
     dns: [ 1.1.1.1, 8.8.8.8 ]
     sni: grok.com
     network: h2
-  - name: "Key #11 | Official IPv4 | 162.159.198.2 | 4443 | MASQUE Nav"
-    type: masque
-    server: 162.159.198.2
-    port: 4443
-    private-key: MHcCAQEEIIl1L+qv5ZkdGS+fsE5Q4XtoaMRiVqfgQ7Qbzinqi4WGoAoGCCqGSM49AwEHoUQDQgAE4WL1QO+zoo56HHujK5ZniWeGv5nFVox8FST8WkKA1fV0wxx1Kaw9wTT4j2O5ZKr9yGP2ARGuz47/IQrq32X2Bg==
-    public-key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==
-    ip: 172.16.0.2
-    ipv6: 2606:4700:110:88d7:933c:1002:7061:9b0c
-    uri: https://cloudflareaccess.com
-    mtu: 1280
-    udp: true
-    remote-dns-resolve: true
-    congestion-controller: bbr
-    dns: [ 1.1.1.1, 8.8.8.8 ]
-    sni: tcr9i.chat.openai.com
-    network: h2
-  - name: "Key #11 | Official IPv4 | 162.159.199.2 | 4443 | MASQUE Nav"
-    type: masque
-    server: 162.159.199.2
-    port: 4443
-    private-key: MHcCAQEEIIl1L+qv5ZkdGS+fsE5Q4XtoaMRiVqfgQ7Qbzinqi4WGoAoGCCqGSM49AwEHoUQDQgAE4WL1QO+zoo56HHujK5ZniWeGv5nFVox8FST8WkKA1fV0wxx1Kaw9wTT4j2O5ZKr9yGP2ARGuz47/IQrq32X2Bg==
-    public-key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==
-    ip: 172.16.0.2
-    ipv6: 2606:4700:110:88d7:933c:1002:7061:9b0c
-    uri: https://cloudflareaccess.com
-    mtu: 1280
-    udp: true
-    remote-dns-resolve: true
-    congestion-controller: bbr
-    dns: [ 1.1.1.1, 8.8.8.8 ]
-    sni: chess.com
-    network: h2
-  - name: "Key #11 | Official IPv4 | 162.159.198.2 | 8095 | MASQUE Nav"
-    type: masque
-    server: 162.159.198.2
-    port: 8095
-    private-key: MHcCAQEEIIl1L+qv5ZkdGS+fsE5Q4XtoaMRiVqfgQ7Qbzinqi4WGoAoGCCqGSM49AwEHoUQDQgAE4WL1QO+zoo56HHujK5ZniWeGv5nFVox8FST8WkKA1fV0wxx1Kaw9wTT4j2O5ZKr9yGP2ARGuz47/IQrq32X2Bg==
-    public-key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==
-    ip: 172.16.0.2
-    ipv6: 2606:4700:110:88d7:933c:1002:7061:9b0c
-    uri: https://cloudflareaccess.com
-    mtu: 1280
-    udp: true
-    remote-dns-resolve: true
-    congestion-controller: bbr
-    dns: [ 1.1.1.1, 8.8.8.8 ]
-    sni: cdn.jsdelivr.net
-    network: h2
   - name: "Key #11 | Official IPv4 | 162.159.198.2 | 8443 | MASQUE Nav"
     type: masque
     server: 162.159.198.2
@@ -1710,22 +1614,6 @@ proxies:
     congestion-controller: bbr
     dns: [ 1.1.1.1, 8.8.8.8 ]
     sni: ws.chatgpt.com
-    network: h2
-  - name: "Key #12 | Official IPv4 | 162.159.199.2 | 8443 | MASQUE Nav"
-    type: masque
-    server: 162.159.199.2
-    port: 8443
-    private-key: MHcCAQEEIAnc7DiVvm9++jXrAfdEplkdg9AkitpKjlzQD6R0I1pZoAoGCCqGSM49AwEHoUQDQgAEFhTUEtrT5bWoV3LbIhGKHVg7gd7ZzjZmNlj+/0fuSVRAOi2nSb3XNOm62VevmyYLgkX0MkK67p/UXl1tD9/OSA==
-    public-key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==
-    ip: 172.16.0.2
-    ipv6: 2606:4700:110:80c7:7013:3c61:de58:47bc
-    uri: https://cloudflareaccess.com
-    mtu: 1280
-    udp: true
-    remote-dns-resolve: true
-    congestion-controller: bbr
-    dns: [ 1.1.1.1, 8.8.8.8 ]
-    sni: android.chat.openai.com
     network: h2
   - name: "Key #13 | Official IPv4 | 162.159.198.2 | 443 | MASQUE Nav"
     type: masque
@@ -3951,22 +3839,6 @@ proxies:
     dns: [ 1.1.1.1, 8.8.8.8 ]
     sni: tcr9i.chat.openai.com
     network: h2
-  - name: "Key #14 | Official IPv4 | 162.159.198.2 | 4443 | MASQUE Nav #26"
-    type: masque
-    server: 162.159.198.2
-    port: 4443
-    private-key: MHcCAQEEIAwQhkqvmZbAXthzlz19S07QyMWIue/E6/SG9rkZA/t2oAoGCCqGSM49AwEHoUQDQgAEZEh7BkRLyH7j694JYYk9QX6hYnrQJ+xDTifLCa0X1P8SUWxpA5ck/NrthCdUuyCbioyBtIKoXK6xrELTCfno1w==
-    public-key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==
-    ip: 172.16.0.2
-    ipv6: 2606:4700:110:8b24:de05:7b56:9981:eb6a
-    uri: https://cloudflareaccess.com
-    mtu: 1280
-    udp: true
-    remote-dns-resolve: true
-    congestion-controller: bbr
-    dns: [ 1.1.1.1, 8.8.8.8 ]
-    sni: tcr9i.chat.openai.com
-    network: h2
   - name: "Key #14 | Official IPv4 | 162.159.198.2 | 4443 | MASQUE Nav #27"
     type: masque
     server: 162.159.198.2
@@ -4167,6 +4039,22 @@ proxies:
     public-key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==
     ip: 172.16.0.2
     ipv6: 2606:4700:110:8c20:bd9b:e76e:dc45:67e3
+    uri: https://cloudflareaccess.com
+    mtu: 1280
+    udp: true
+    remote-dns-resolve: true
+    congestion-controller: bbr
+    dns: [ 1.1.1.1, 8.8.8.8 ]
+    sni: chess.com
+    network: h2
+  - name: "Key #14 | Official IPv4 | 162.159.199.2 | 4443 | MASQUE Nav #13"
+    type: masque
+    server: 162.159.199.2
+    port: 4443
+    private-key: MHcCAQEEIMeraRptiTbgLruXjgFmldwfSMoqugTRXOu5n9g/zVKuoAoGCCqGSM49AwEHoUQDQgAEFC6YPAFM1PqMCjJgR4zdUMAJBx3MPfZeARYy1YlQfsoK/SuDE1y/Cjc3rvTnSBpdzTT3a6694EjXgRK0aVbjNQ==
+    public-key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==
+    ip: 172.16.0.2
+    ipv6: 2606:4700:110:8e3f:4f7d:c644:9d77:eb83
     uri: https://cloudflareaccess.com
     mtu: 1280
     udp: true
@@ -5543,22 +5431,6 @@ proxies:
     public-key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==
     ip: 172.16.0.2
     ipv6: 2606:4700:110:8cec:8275:d79e:bf1:b38
-    uri: https://cloudflareaccess.com
-    mtu: 1280
-    udp: true
-    remote-dns-resolve: true
-    congestion-controller: bbr
-    dns: [ 1.1.1.1, 8.8.8.8 ]
-    sni: android.chat.openai.com
-    network: h2
-  - name: "Key #14 | Official IPv4 | 162.159.199.2 | 8443 | MASQUE Nav #15"
-    type: masque
-    server: 162.159.199.2
-    port: 8443
-    private-key: MHcCAQEEIC2ARdptrWjjP8PiICMC5c8R+BUVqAymiNhCDMoLtCaooAoGCCqGSM49AwEHoUQDQgAEDfjd6jTQJaVVQgneZfEbb2oHMS/DeyfXoQt8yngb83iLFH98tngSAiUu1svqVX1nXGsAWBWa2C9wPnKO0TBdLQ==
-    public-key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==
-    ip: 172.16.0.2
-    ipv6: 2606:4700:110:83ce:2e66:c4ca:9f15:cfb
     uri: https://cloudflareaccess.com
     mtu: 1280
     udp: true
@@ -6984,6 +6856,21 @@ proxies:
     dns: [1.1.1.1, 1.0.0.1, 2606:4700:4700::1111, 2606:4700:4700::1001]
     sni: speed.cloudflare.com
     network: h2
+  - name: "Key #14 | Key #20 | 2 IPv4 9 #1"
+    type: masque
+    server: 162.159.198.2
+    port: 1701
+    private-key: MHcCAQEEIE2ABiMFBWlOSxynT16cjynyZuUomd83bwVBomirC67yoAoGCCqGSM49AwEHoUQDQgAEbl4q/316IICfokThWThSuCQLrkJI63OV1xf5QJPR0vlBXAYIP75eZEIeGHWZGF2BW25OUeddLKTp+papIZVNDw==
+    public-key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==
+    ip: 172.16.0.2
+    uri: https://cloudflareaccess.com
+    mtu: 1280
+    udp: true
+    remote-dns-resolve: true
+    congestion-controller: bbr
+    dns: [1.1.1.1, 1.0.0.1, 2606:4700:4700::1111, 2606:4700:4700::1001]
+    sni: cdnjs.cloudflare.com
+    network: h2
   - name: "Key #14 | Key #21 | 1 IPv4 1 #1"
     type: masque
     server: 162.159.198.2
@@ -7313,6 +7200,21 @@ proxies:
     congestion-controller: bbr
     dns: [1.1.1.1, 1.0.0.1, 2606:4700:4700::1111, 2606:4700:4700::1001]
     sni: www.cloudflare.com
+    network: h2
+  - name: "Key #14 | Key #5 | 2 IPv4 5 #1"
+    type: masque
+    server: 162.159.198.2
+    port: 8443
+    private-key: MHcCAQEEIGHMlDTpr66EjVf6+/7Y7fBDRZSTUmy2vBbxSlmnuJW6oAoGCCqGSM49AwEHoUQDQgAEdjWSR4qX2nxQz1FlwwTQpdAaQZy3cBE1n/ohJ+/E7efrrPr+I/kg94lGy4xFZJlZZsR1e+yjhCmsXGTV1t5Geg==
+    public-key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==
+    ip: 172.16.0.2
+    uri: https://cloudflareaccess.com
+    mtu: 1280
+    udp: true
+    remote-dns-resolve: true
+    congestion-controller: bbr
+    dns: [1.1.1.1, 1.0.0.1, 2606:4700:4700::1111, 2606:4700:4700::1001]
+    sni: profile.activision.com
     network: h2
   - name: "Key #14 | Key #5 | 2 IPv4 6 #1"
     type: masque
@@ -7878,6 +7780,22 @@ proxies:
     congestion-controller: bbr
     dns: [ 1.1.1.1, 8.8.8.8 ]
     sni: tcr9i.chat.openai.com
+    network: h2
+  - name: "Official IPv4 | 162.159.198.2 | 8095 | MASQUE Nav"
+    type: masque
+    server: 162.159.198.2
+    port: 8095
+    private-key: MHcCAQEEINaFy6ULR0JLDl5kFbYKm9fcW2MJ9pCxKw23oXyu9TkmoAoGCCqGSM49AwEHoUQDQgAEbPRvxx86UQcfBKYjKsSWQQqxMVj4dohhpU1BSLJyD0qorFUrSUKO7awqFAN7NjVkABEM7qJE13P/A/PeEeCH2g==
+    public-key: MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEIaU7MToJm9NKp8YfGxR6r+/h4mcG7SxI8tsW8OR1A5tv/zCzVbCRRh2t87/kxnP6lAy0lkr7qYwu+ox+k3dr6w==
+    ip: 172.16.0.2
+    ipv6: 2606:4700:110:8105:8ae:a63b:6be7:404b
+    uri: https://cloudflareaccess.com
+    mtu: 1280
+    udp: true
+    remote-dns-resolve: true
+    congestion-controller: bbr
+    dns: [ 1.1.1.1, 8.8.8.8 ]
+    sni: tgju.org
     network: h2
   - name: "Official IPv4 | 162.159.198.215 | 8095 | MASQUE Nav"
     type: masque
