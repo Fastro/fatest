@@ -231,6 +231,7 @@ rules:
   - IP-CIDR,95.161.64.0/20,TG-Auto,no-resolve
   
   # Instagram и Meta (единый канал для приложения и медиа)
+  - PROCESS-NAME,com.instagram.android,Proxy-Select
   - GEOSITE,instagram,Proxy-Select
   - GEOSITE,facebook,Proxy-Select
   - DOMAIN-SUFFIX,instagram.com,Proxy-Select
