@@ -254,14 +254,17 @@ rules:
   - IP-CIDR,91.108.56.0/22,TG-Auto,no-resolve
   - IP-CIDR,185.76.151.0/24,TG-Auto,no-resolve
   - IP-CIDR,95.161.64.0/20,TG-Auto,no-resolve
-
-  # Instagram и Meta
-  - GEOSITE,instagram,TG-Auto
-  - GEOSITE,facebook,TG-Auto
-  - DOMAIN-SUFFIX,instagram.com,TG-Auto
+  
+  # Instagram и Meta (единый канал для приложения и медиа)
+  - GEOSITE,instagram,Proxy-Select
+  - GEOSITE,facebook,Proxy-Select
+  - DOMAIN-SUFFIX,instagram.com,Proxy-Select
   - DOMAIN-SUFFIX,cdninstagram.com,Proxy-Select
   - DOMAIN-SUFFIX,fbcdn.net,Proxy-Select
-  - DOMAIN-SUFFIX,meta.com,TG-Auto
+  - DOMAIN-SUFFIX,fbsbx.com,Proxy-Select
+  - DOMAIN-SUFFIX,meta.com,Proxy-Select
+  - DOMAIN-KEYWORD,instagram,Proxy-Select
+  - GEOIP,FACEBOOK,Proxy-Select,no-resolve
 
   # WhatsApp (чаты, медиа и звонки)
   - GEOSITE,whatsapp,TG-Auto
