@@ -77,7 +77,7 @@ dns:
     - https://cloudflare-dns.com/dns-query
     - https://dns.google/dns-query
   nameserver-policy:
-    "geosite:category-ir":
+    "geosite:category-ru":
       - system
     "geosite:geolocation-!cn":
       - https://cloudflare-dns.com/dns-query#proxy=Proxy-Select
