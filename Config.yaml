@@ -128,7 +128,7 @@ proxy-groups:
     use:
       - free-tg-2
     url: https://speed.cloudflare.com/__down?bytes=5000
-    interval: 120
+    interval: 300
     max-failed-times: 3
     lazy: false
 
@@ -155,7 +155,7 @@ proxy-groups:
     url: http://www.gstatic.com/generate_204
     interval: 300
     max-failed-times: 3
-    tolerance: 30
+    tolerance: 50
     use:
       - masque-sub
   # Группа с Ручным режимом
@@ -195,7 +195,7 @@ proxy-providers:
     filter: "^NL.*@Raydikalx"
     health-check:
       enable: true
-      interval: 120
+      interval: 300
       url: http://www.gstatic.com/generate_204
       
   # Правила маршрутизации
