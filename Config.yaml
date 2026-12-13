@@ -154,7 +154,8 @@ proxy-groups:
     icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Auto.png"
     url: http://www.gstatic.com/generate_204
     interval: 300
-    tolerance: 0
+    max-failed-times: 1
+    tolerance: 30
     use:
       - masque-sub
   # Группа с Ручным режимом
@@ -215,7 +216,6 @@ rules:
   - GEOSITE,category-ads-all,AdBlock-Mode
   - RULE-SET,bld-agregator,AdBlock-Mode
   - RULE-SET,oisd_big,AdBlock-Mode
-  - RULE-SET,oisd_nsfw_big,AdBlock-Mode
   # Гитхаб через впн
   - DOMAIN-SUFFIX,githubusercontent.com,Proxy-Select
   - DOMAIN-SUFFIX,github.com,Proxy-Select
