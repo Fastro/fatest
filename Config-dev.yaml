@@ -1,0 +1,296 @@
+mode: rule
+keep-alive-interval: 30
+find-process-mode: strict
+external-controller: 127.0.0.1:9090
+secret: ""
+allow-lan: true
+mixed-port: 7890
+bind-address: '*'
+ipv6: true
+unified-delay: true
+tcp-concurrent: true
+log-level: silent
+global-ua: clash.meta
+
+geodata-mode: false
+geox-url:
+  geoip: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geoip.dat"
+  geosite: "https://cdn.jsdelivr.net/gh/MetaCubeX/meta-rules-dat@release/geosite.dat"
+geo-auto-update: true
+geo-update-interval: 24
+
+profile:
+  store-selected: true          # выбор переживает рестарт
+  store-fake-ip: true
+
+sniffer:
+  enable: true
+  sniff:
+    HTTP:
+      ports: [80, 8080-8880]
+      override-destination: true
+    TLS:
+      ports: [443, 8443]
+    QUIC:
+      ports: [443, 8443]
+  skip-domain:
+    - "+.push.apple.com"
+
+tun:
+  enable: true
+  stack: mixed
+  dns-hijack:
+    - "any:53"
+    - "tcp://any:53"
+  auto-route: true
+  auto-detect-interface: true
+
+dns:
+  enable: true
+  ipv6: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter:
+    - "+.google.com"
+    - "+.googleapis.com"
+    - "+.gstatic.com"
+    - geosite:private
+    - geosite:category-ru
+    - "*.lan"
+    - "*.local"
+    - "*.arpa"
+    - "*.msftncsi.com"
+    - www.msftconnecttest.com
+    - "*.ntp.org"
+    - time.windows.com
+    - time.apple.com
+    - +.push.apple.com
+    - +.pub.3gppnetwork.org
+  use-hosts: true
+  respect-rules: true
+  default-nameserver:
+    - 1.1.1.1
+    - 8.8.8.8
+  nameserver:
+    - https://cloudflare-dns.com/dns-query
+    - https://dns.google/dns-query
+  nameserver-policy:
+    "geosite:category-ru":
+      - system
+    "+.google.com":
+      - system
+    "+.googleapis.com":
+      - system
+    "+.gstatic.com":
+      - system
+    "geosite:geolocation-!cn":
+      - https://cloudflare-dns.com/dns-query#proxy=Proxy-Select
+      - https://dns.google/dns-query#proxy=Proxy-Select
+  proxy-server-nameserver:
+    - system
+    - 1.1.1.1
+
+proxy-groups:
+
+  - name: AdBlock-Mode
+    type: select
+    icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Hijacking.png"
+    proxies:
+      - AdBlock-ON
+      - AdBlock-OFF
+
+  - name: AdBlock-ON
+    type: select
+    hidden: true
+    icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Static_1.png"
+    proxies:
+      - REJECT
+
+  - name: AdBlock-OFF
+    type: select
+    hidden: true
+    icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Reject.png"
+    proxies:
+      - DIRECT
+
+  # Телеграм: убрал __down?bytes=5000, он жрал трафик на каждом цикле
+  - name: TG-Auto
+    type: fallback
+    icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png"
+    use:
+      - free-tg-2
+    url: http://www.gstatic.com/generate_204
+    expected-status: 204
+    interval: 600
+    max-failed-times: 3
+    lazy: true
+
+  - name: AI-Select
+    type: select
+    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/OpenAI.png
+    proxies:
+      - DIRECT
+      - Proxy-Select
+      - Endpoint-Manual
+      - Endpoint-Failover
+
+  # Failover первым: держит первую живую ноду, пока она не сдохнет
+  - name: Proxy-Select
+    type: select
+    icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Static.png"
+    proxies: [Endpoint-Failover, Endpoint-Auto, Endpoint-Manual, DIRECT]
+
+  # Авто оставил, но он больше не прыгает каждые 5 минут
+  - name: Endpoint-Auto
+    type: url-test
+    icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Auto.png"
+    url: http://www.gstatic.com/generate_204
+    expected-status: 204
+    interval: 600
+    max-failed-times: 3
+    tolerance: 250
+    lazy: true
+    use:
+      - masque-sub
+
+  - name: Endpoint-Manual
+    type: select
+    use:
+      - masque-sub
+    icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Direct.png"
+
+  # Основной режим: липнет к первой рабочей по списку
+  - name: Endpoint-Failover
+    type: fallback
+    url: http://www.gstatic.com/generate_204
+    expected-status: 204
+    interval: 600
+    max-failed-times: 3
+    lazy: true
+    use:
+      - masque-sub
+    icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Available.png"
+
+proxy-providers:
+  masque-sub:
+    type: http
+    url: "https://raw.githubusercontent.com/Fastro/fatest/main/masque.yaml"   # jsdelivr кэшит @main часами
+    path: ./masque-sub.yaml
+    interval: 1800
+    health-check:
+      enable: false             # группы и так проверяют, дубль не нужен
+
+  free-tg-2:
+    override:
+      dialer-proxy: Proxy-Select
+      global-client-fingerprint: chrome
+    type: http
+    url: "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/refs/heads/main/all/clash.yaml"
+    interval: 1800
+    path: ./free-tg-2.yaml
+    filter: "^NL.*@Raydikalx"
+    health-check:
+      enable: false             # было true — двойной расход трафика
+
+rules:
+  - DOMAIN-SUFFIX,gemini.google.com,AI-Select
+  - DOMAIN-SUFFIX,generativelanguage.googleapis.com,AI-Select
+  - DOMAIN-SUFFIX,aisandbox-pa.googleapis.com,AI-Select
+  - DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com,AI-Select
+
+  - PROCESS-NAME,com.utorrent.client,DIRECT
+  - DOMAIN-KEYWORD,announce,DIRECT
+  - DST-PORT,6881-6889,DIRECT
+
+  - GEOSITE,category-ads-all,AdBlock-Mode
+  - RULE-SET,bld-agregator,AdBlock-Mode
+  - RULE-SET,oisd_big,AdBlock-Mode
+  - DOMAIN-SUFFIX,githubusercontent.com,Proxy-Select
+  - DOMAIN-SUFFIX,github.com,Proxy-Select
+
+  - IP-CIDR6,2001:b28:f23c::/47,REJECT
+  - IP-CIDR6,2001:b28:f23d::/48,REJECT
+  - IP-CIDR6,2001:b28:f23f::/48,REJECT
+  - IP-CIDR6,2001:67c:4e8::/48,REJECT
+
+  - GEOIP,TELEGRAM,TG-Auto,no-resolve
+  - IP-CIDR,149.154.160.0/20,TG-Auto,no-resolve
+  - IP-CIDR,91.108.4.0/22,TG-Auto,no-resolve
+  - IP-CIDR,91.108.8.0/22,TG-Auto,no-resolve
+  - IP-CIDR,91.108.12.0/22,TG-Auto,no-resolve
+  - IP-CIDR,91.108.16.0/22,TG-Auto,no-resolve
+  - IP-CIDR,91.108.20.0/22,TG-Auto,no-resolve
+  - IP-CIDR,91.108.56.0/22,TG-Auto,no-resolve
+  - IP-CIDR,185.76.151.0/24,TG-Auto,no-resolve
+  - IP-CIDR,95.161.64.0/20,TG-Auto,no-resolve
+  - PROCESS-NAME,org.telegram.messenger,TG-Auto
+  - PROCESS-NAME,org.telegram.messenger.web,TG-Auto
+  - PROCESS-NAME,org.thunderdog.challegram,TG-Auto
+  - GEOSITE,telegram,TG-Auto
+  - DOMAIN-SUFFIX,telegram.org,TG-Auto
+  - DOMAIN-SUFFIX,t.me,TG-Auto
+  - DOMAIN-SUFFIX,tdesktop.com,TG-Auto
+  - DOMAIN-SUFFIX,telegra.ph,TG-Auto
+
+  - PROCESS-NAME,com.instagram.android,Proxy-Select
+  - GEOSITE,instagram,Proxy-Select
+  - GEOSITE,facebook,Proxy-Select
+  - DOMAIN-SUFFIX,instagram.com,Proxy-Select
+  - DOMAIN-SUFFIX,cdninstagram.com,Proxy-Select
+  - DOMAIN-SUFFIX,fbcdn.net,Proxy-Select
+  - DOMAIN-SUFFIX,fbsbx.com,Proxy-Select
+  - DOMAIN-SUFFIX,meta.com,Proxy-Select
+  - DOMAIN-KEYWORD,instagram,Proxy-Select
+  - GEOIP,FACEBOOK,Proxy-Select,no-resolve
+
+  - GEOSITE,whatsapp,TG-Auto
+  - GEOIP,WHATSAPP,TG-Auto,no-resolve
+  - DOMAIN-SUFFIX,whatsapp.com,TG-Auto
+  - DOMAIN-SUFFIX,whatsapp.net,TG-Auto
+  - DOMAIN-SUFFIX,wa.me,TG-Auto
+
+  - DOMAIN-SUFFIX,gvt1.com,DIRECT
+  - DOMAIN-SUFFIX,xn--ngstr-lra8j.com,DIRECT
+
+  - GEOSITE,private,DIRECT
+  - GEOIP,private,DIRECT,no-resolve
+  - GEOIP,RU,DIRECT,no-resolve
+  - DOMAIN-REGEX,^rr\d+---sn-.*jun.*\.googlevideo\.com$,REJECT
+  - AND,((NETWORK,UDP),(DST-PORT,443),(GEOSITE,youtube)),REJECT
+  - RULE-SET,ru-bundle,Proxy-Select
+  - RULE-SET,rknasnblock,Proxy-Select
+
+  - MATCH,Proxy-Select
+
+rule-providers:
+  ru-bundle:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://github.com/legiz-ru/mihomo-rule-sets/raw/main/ru-bundle/rule.mrs
+    path: ./ru-bundle/rule.mrs
+    interval: 86400
+
+  rknasnblock:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: https://github.com/legiz-ru/mihomo-rule-sets/raw/main/ru-bundle/rknasnblock.mrs
+    path: ./ru-bundle/rknasnblock.mrs
+    interval: 86400
+
+  oisd_big:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://github.com/legiz-ru/mihomo-rule-sets/raw/main/oisd/big.mrs
+    path: ./oisd/big.mrs
+    interval: 86400
+
+  bld-agregator:
+    type: http
+    behavior: domain
+    format: mrs
+    url: https://github.com/legiz-ru/mihomo-rule-sets/raw/main/other/bld-agregator.mrs
+    path: ./bld-agregator/bld-agregator.mrs
+    interval: 86400
