@@ -1,6 +1,6 @@
 mode: rule
 keep-alive-interval: 30
-find-process-mode: off
+find-process-mode: strict
 external-controller: 127.0.0.1:9090
 secret: ""
 allow-lan: true
@@ -22,7 +22,7 @@ geo-update-interval: 24
 
 # Profile persistence
 profile:
-  store-selected: true
+  store-selected: false
   store-fake-ip: true
 
 # Traffic sniffing
@@ -56,6 +56,9 @@ dns:
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
   fake-ip-filter:
+    - "+.google.com"
+    - "+.googleapis.com"
+    - "+.gstatic.com"
     - geosite:private
     - geosite:category-ru
     - "*.lan"
@@ -78,6 +81,12 @@ dns:
     - https://dns.google/dns-query
   nameserver-policy:
     "geosite:category-ru":
+      - system
+    "+.google.com":
+      - system
+    "+.googleapis.com":
+      - system
+    "+.gstatic.com":
       - system
     "geosite:geolocation-!cn":
       - https://cloudflare-dns.com/dns-query#proxy=Proxy-Select
@@ -114,13 +123,12 @@ proxy-groups:
 
   # Авто выборка прокси для Телеграм с тестом скорости пакета 200кб
   - name: TG-Auto
-    type: url-test
+    type: fallback
     icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png"
     use:
       - free-tg-2
-    url: https://speed.cloudflare.com/__down?bytes=30000
-    interval: 900
-    tolerance: 15
+    url: https://speed.cloudflare.com/__down?bytes=5000
+    interval: 120
     max-failed-times: 1
     lazy: false
 
@@ -144,7 +152,7 @@ proxy-groups:
   - name: Endpoint-Auto
     type: url-test
     icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Auto.png"
-    url: https://cloudflare.com
+    url: http://gstatic.com
     interval: 300
     tolerance: 0
     use:
@@ -158,8 +166,9 @@ proxy-groups:
  # Группа с авто-режимом с удержанием сервера до талого
   - name: Endpoint-Failover
     type: fallback
-    url: https://cloudflare.com
+    url: http://gstatic.com
     interval: 300
+    max-failed-times: 1
     use:
       - masque-sub
     icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Available.png"
@@ -180,15 +189,15 @@ proxy-providers:
       global-client-fingerprint: chrome
     type: http
     url: "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/refs/heads/main/all/clash.yaml"
-    interval: 3600
+    interval: 1800
     path: ./free-tg-2.yaml
-    filter: "^(NL|DE|FI|PL|GB|SE|FR).*@Raydikalx"
-    exclude-filter: "(?i)vless|vmess"
+    filter: "^NL.*@Raydikalx"
     health-check:
-      enable: false
-      interval: 300
-      url: https://telegram.org
-        # Правила маршрутизации
+      enable: true
+      interval: 120
+      url: http://www.gstatic.com/generate_204
+      
+  # Правила маршрутизации
 rules:
   # Вкл/выкл прямого туннеля для AI
   - DOMAIN-SUFFIX,gemini.google.com,AI-Select
@@ -229,7 +238,15 @@ rules:
   - IP-CIDR,91.108.56.0/22,TG-Auto,no-resolve
   - IP-CIDR,185.76.151.0/24,TG-Auto,no-resolve
   - IP-CIDR,95.161.64.0/20,TG-Auto,no-resolve
-  
+  - PROCESS-NAME,org.telegram.messenger,TG-Auto
+  - PROCESS-NAME,org.telegram.messenger.web,TG-Auto
+  - PROCESS-NAME,org.thunderdog.challegram,TG-Auto
+  - GEOSITE,telegram,TG-Auto
+  - DOMAIN-SUFFIX,telegram.org,TG-Auto
+  - DOMAIN-SUFFIX,t.me,TG-Auto
+  - DOMAIN-SUFFIX,tdesktop.com,TG-Auto
+  - DOMAIN-SUFFIX,telegra.ph,TG-Auto
+
   # Instagram и Meta (единый канал для приложения и медиа)
   - PROCESS-NAME,com.instagram.android,Proxy-Select
   - GEOSITE,instagram,Proxy-Select
