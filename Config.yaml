@@ -313,10 +313,3 @@ rule-providers:
     url: https://github.com/legiz-ru/mihomo-rule-sets/raw/main/other/bld-agregator.mrs
     path: ./bld-agregator.mrs
     interval: 86400
-  oisd_nsfw_big:
-    type: http
-    behavior: domain
-    format: mrs
-    url: https://github.com/legiz-ru/mihomo-rule-sets/raw/main/oisd/nsfw.mrs
-    path: ./oisd/nsfw_big.mrs
-    interval: 86400
