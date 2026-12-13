@@ -152,7 +152,7 @@ proxy-groups:
   - name: Endpoint-Auto
     type: url-test
     icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Auto.png"
-    url: http://gstatic.com
+    url: http://www.gstatic.com/generate_204
     interval: 300
     tolerance: 0
     use:
@@ -166,7 +166,7 @@ proxy-groups:
  # Группа с авто-режимом с удержанием сервера до талого
   - name: Endpoint-Failover
     type: fallback
-    url: http://gstatic.com
+    url: http://www.gstatic.com/generate_204
     interval: 300
     max-failed-times: 1
     use:
