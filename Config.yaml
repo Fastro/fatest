@@ -129,7 +129,7 @@ proxy-groups:
       - free-tg-2
     url: https://speed.cloudflare.com/__down?bytes=5000
     interval: 120
-    max-failed-times: 1
+    max-failed-times: 3
     lazy: false
 
   # Вкл/Выкл AI сервисов
@@ -154,7 +154,7 @@ proxy-groups:
     icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Auto.png"
     url: http://www.gstatic.com/generate_204
     interval: 300
-    max-failed-times: 1
+    max-failed-times: 3
     tolerance: 30
     use:
       - masque-sub
@@ -169,7 +169,7 @@ proxy-groups:
     type: fallback
     url: http://www.gstatic.com/generate_204
     interval: 300
-    max-failed-times: 1
+    max-failed-times: 3
     use:
       - masque-sub
     icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Available.png"
