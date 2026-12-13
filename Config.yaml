@@ -146,7 +146,7 @@ proxy-groups:
     icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Auto.png"
     url: https://cloudflare.com
     interval: 300
-    tolerance: 30
+    tolerance: 0
     use:
       - masque-sub
   # Группа с Ручным режимом
