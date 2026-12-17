@@ -1,4 +1,4 @@
-# Config-dev version: 2026-12-17.1
+# Config-dev version: 2026-12-17.2
 mode: rule
 keep-alive-interval: 30
 find-process-mode: strict
@@ -116,9 +116,9 @@ proxy-groups:
     proxies:
       - DIRECT
 
-  # Короткий тест передачи данных для обнаружения zombie-нод
+  # Проверка передачи данных для Telegram; переключается на первую рабочую ноду
   - name: TG-Auto
-    type: url-test
+    type: fallback
     hidden: true
     icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png"
     use:
@@ -128,14 +128,14 @@ proxy-groups:
     interval: 300
     timeout: 3000
     max-failed-times: 1
-    tolerance: 250
     lazy: true
 
-  # Одна видимая группа для авто, ручного и прямого режима
+  # Единая видимая группа режимов; по умолчанию быстрый failover
   - name: Proxy-Select
     type: select
     icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Static.png"
-    proxies: [Endpoint-Auto, Endpoint-Manual, DIRECT]
+    default-selected: Endpoint-Failover
+    proxies: [Endpoint-Failover, Endpoint-Auto, Endpoint-Manual, DIRECT]
 
   # Немедленно использует первый узел, затем предпочитает существенно более быстрый
   - name: Endpoint-Auto
@@ -158,6 +158,20 @@ proxy-groups:
     use:
       - masque-sub
     icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Direct.png"
+
+  # Основной режим: первая проверенная рабочая нода, быстрый переход при отказе
+  - name: Endpoint-Failover
+    type: fallback
+    hidden: true
+    url: http://www.gstatic.com/generate_204
+    expected-status: 204
+    interval: 300
+    timeout: 3000
+    max-failed-times: 1
+    lazy: true
+    use:
+      - masque-sub
+    icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Available.png"
 
 proxy-providers:
   masque-sub:
