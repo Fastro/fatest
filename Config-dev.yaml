@@ -115,35 +115,37 @@ proxy-groups:
     proxies:
       - DIRECT
 
-  # Проверка доступности без загрузки тестового файла
+  # Короткий тест передачи данных для обнаружения zombie-нод
   - name: TG-Auto
-    type: fallback
+    type: url-test
+    hidden: true
     icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png"
     use:
       - free-tg-2
-    url: http://www.gstatic.com/generate_204
-    expected-status: 204
-    interval: 60
-    timeout: 5000
-    max-failed-times: 2
+    url: https://speed.cloudflare.com/__down?bytes=5000
+    expected-status: 200
+    interval: 300
+    timeout: 1000
+    max-failed-times: 1
+    tolerance: 250
     lazy: true
 
-  # Единая видимая группа; режимы доступны внутри неё
+  # Одна видимая группа для авто, ручного и прямого режима
   - name: Proxy-Select
     type: select
     icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Static.png"
-    proxies: [Endpoint-Failover, Endpoint-Auto, Endpoint-Manual]
+    proxies: [Endpoint-Auto, Endpoint-Manual, DIRECT]
 
-  # Внешняя проверка задержки без скачивания тестового файла
+  # Немедленно использует первый узел, затем предпочитает существенно более быстрый
   - name: Endpoint-Auto
     type: url-test
     hidden: true
     icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Auto.png"
     url: http://www.gstatic.com/generate_204
     expected-status: 204
-    interval: 1800
-    timeout: 5000
-    max-failed-times: 2
+    interval: 300
+    timeout: 1000
+    max-failed-times: 1
     tolerance: 250
     lazy: true
     use:
@@ -156,20 +158,6 @@ proxy-groups:
       - masque-sub
     icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Direct.png"
 
-  # Два последовательных сбоя защищают от кратких провалов мобильной сети
-  - name: Endpoint-Failover
-    type: fallback
-    hidden: true
-    url: http://www.gstatic.com/generate_204
-    expected-status: 204
-    interval: 30
-    timeout: 5000
-    max-failed-times: 2
-    lazy: true
-    use:
-      - masque-sub
-    icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Available.png"
-
 proxy-providers:
   masque-sub:
     type: http
@@ -177,7 +165,12 @@ proxy-providers:
     path: ./masque-sub.yaml
     interval: 86400
     health-check:
-      enable: false             # группы и так проверяют, дубль не нужен
+      enable: true
+      url: http://www.gstatic.com/generate_204
+      interval: 300
+      timeout: 1000
+      lazy: true
+      expected-status: 204
 
   free-tg-2:
     override:
@@ -189,7 +182,12 @@ proxy-providers:
     path: ./free-tg-2.yaml
     filter: "^NL.*@Raydikalx"
     health-check:
-      enable: false             # было true — двойной расход трафика
+      enable: true
+      url: https://speed.cloudflare.com/__down?bytes=5000
+      interval: 300
+      timeout: 1000
+      lazy: true
+      expected-status: 200
 
 rules:
   - PROCESS-NAME,com.google.android.apps.bard,DIRECT
