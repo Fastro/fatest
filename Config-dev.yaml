@@ -125,7 +125,7 @@ proxy-groups:
     url: https://speed.cloudflare.com/__down?bytes=5000
     expected-status: 200
     interval: 300
-    timeout: 5000
+    timeout: 1000
     max-failed-times: 1
     tolerance: 250
     lazy: true
@@ -144,7 +144,7 @@ proxy-groups:
     url: http://www.gstatic.com/generate_204
     expected-status: 204
     interval: 300
-    timeout: 5000
+    timeout: 1000
     max-failed-times: 1
     tolerance: 250
     lazy: true
@@ -168,7 +168,7 @@ proxy-providers:
       enable: true
       url: http://www.gstatic.com/generate_204
       interval: 300
-      timeout: 5000
+      timeout: 1000
       lazy: true
       expected-status: 204
 
@@ -185,7 +185,7 @@ proxy-providers:
       enable: true
       url: https://speed.cloudflare.com/__down?bytes=5000
       interval: 300
-      timeout: 5000
+      timeout: 1000
       lazy: true
       expected-status: 200
 
