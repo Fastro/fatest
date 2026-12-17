@@ -124,15 +124,15 @@ proxy-groups:
     proxies:
       - DIRECT
 
-  # Авто выборка прокси для Телеграм с тестом скорости пакета 200кб
+  # Быстрый failover для Телеграма с лёгкой проверкой доступности
   - name: TG-Auto
     type: fallback
     icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png"
     use:
       - free-tg-2
-    url: https://speed.cloudflare.com/__down?bytes=5000
-    interval: 120
-    timeout: 1500
+    url: http://www.gstatic.com/generate_204
+    interval: 30
+    timeout: 3000
     max-failed-times: 1
     lazy: true
 
