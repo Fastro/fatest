@@ -124,7 +124,7 @@ proxy-groups:
       - free-tg-2
     url: https://speed.cloudflare.com/__down?bytes=5000
     expected-status: 200
-    interval: 21600
+    interval: 300
     timeout: 5000
     max-failed-times: 1
     tolerance: 250
@@ -184,7 +184,7 @@ proxy-providers:
     health-check:
       enable: true
       url: https://speed.cloudflare.com/__down?bytes=5000
-      interval: 21600
+      interval: 300
       timeout: 5000
       lazy: true
       expected-status: 200
