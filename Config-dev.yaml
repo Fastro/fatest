@@ -81,6 +81,8 @@ dns:
       - system
     "+.googleapis.com":
       - system
+    "+.clients6.google.com":
+      - system
     "+.gstatic.com":
       - system
     "geosite:geolocation-!cn":
@@ -113,7 +115,7 @@ proxy-groups:
     proxies:
       - DIRECT
 
-  # Телеграм: убрал __down?bytes=5000, он жрал трафик на каждом цикле
+  # Проверка доступности без загрузки тестового файла
   - name: TG-Auto
     type: fallback
     icon: "https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/Telegram.png"
@@ -121,33 +123,27 @@ proxy-groups:
       - free-tg-2
     url: http://www.gstatic.com/generate_204
     expected-status: 204
-    interval: 600
-    max-failed-times: 3
+    interval: 60
+    timeout: 5000
+    max-failed-times: 2
     lazy: true
 
-  - name: AI-Select
-    type: select
-    icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/OpenAI.png
-    proxies:
-      - DIRECT
-      - Proxy-Select
-      - Endpoint-Manual
-      - Endpoint-Failover
-
-  # Failover первым: держит первую живую ноду, пока она не сдохнет
+  # Единая видимая группа; режимы доступны внутри неё
   - name: Proxy-Select
     type: select
     icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Static.png"
-    proxies: [Endpoint-Failover, Endpoint-Auto, Endpoint-Manual, DIRECT]
+    proxies: [Endpoint-Failover, Endpoint-Auto, Endpoint-Manual]
 
-  # Авто оставил, но он больше не прыгает каждые 5 минут
+  # Внешняя проверка задержки без скачивания тестового файла
   - name: Endpoint-Auto
     type: url-test
+    hidden: true
     icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Auto.png"
     url: http://www.gstatic.com/generate_204
     expected-status: 204
-    interval: 600
-    max-failed-times: 3
+    interval: 1800
+    timeout: 5000
+    max-failed-times: 2
     tolerance: 250
     lazy: true
     use:
@@ -155,17 +151,20 @@ proxy-groups:
 
   - name: Endpoint-Manual
     type: select
+    hidden: true
     use:
       - masque-sub
     icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Direct.png"
 
-  # Основной режим: липнет к первой рабочей по списку
+  # Два последовательных сбоя защищают от кратких провалов мобильной сети
   - name: Endpoint-Failover
     type: fallback
+    hidden: true
     url: http://www.gstatic.com/generate_204
     expected-status: 204
-    interval: 600
-    max-failed-times: 3
+    interval: 30
+    timeout: 5000
+    max-failed-times: 2
     lazy: true
     use:
       - masque-sub
@@ -176,7 +175,7 @@ proxy-providers:
     type: http
     url: "https://raw.githubusercontent.com/Fastro/fatest/main/masque.yaml"   # jsdelivr кэшит @main часами
     path: ./masque-sub.yaml
-    interval: 1800
+    interval: 86400
     health-check:
       enable: false             # группы и так проверяют, дубль не нужен
 
@@ -186,17 +185,24 @@ proxy-providers:
       global-client-fingerprint: chrome
     type: http
     url: "https://raw.githubusercontent.com/0xRadikal/Free-v2ray-Configs/refs/heads/main/all/clash.yaml"
-    interval: 1800
+    interval: 86400
     path: ./free-tg-2.yaml
     filter: "^NL.*@Raydikalx"
     health-check:
       enable: false             # было true — двойной расход трафика
 
 rules:
-  - DOMAIN-SUFFIX,gemini.google.com,AI-Select
-  - DOMAIN-SUFFIX,generativelanguage.googleapis.com,AI-Select
-  - DOMAIN-SUFFIX,aisandbox-pa.googleapis.com,AI-Select
-  - DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com,AI-Select
+  - PROCESS-NAME,com.google.android.apps.bard,DIRECT
+  - PROCESS-NAME,com.google.android.apps.gemini,DIRECT
+  - DOMAIN-SUFFIX,gemini.google.com,DIRECT
+  - DOMAIN-SUFFIX,aistudio.google.com,DIRECT
+  - DOMAIN-SUFFIX,makersuite.google.com,DIRECT
+  - DOMAIN-SUFFIX,generativelanguage.googleapis.com,DIRECT
+  - DOMAIN-SUFFIX,alkalimakersuite-pa.clients6.google.com,DIRECT
+  - DOMAIN-SUFFIX,alkalicore-pa.clients6.google.com,DIRECT
+  - DOMAIN-SUFFIX,aisandbox-pa.googleapis.com,DIRECT
+  - DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com,DIRECT
+  - DOMAIN-SUFFIX,accounts.google.com,DIRECT
 
   - PROCESS-NAME,com.utorrent.client,DIRECT
   - DOMAIN-KEYWORD,announce,DIRECT
