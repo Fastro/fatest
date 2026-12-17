@@ -58,6 +58,7 @@ dns:
   fake-ip-filter:
     - "+.google.com"
     - "+.googleapis.com"
+    - "+.googleusercontent.com"
     - "+.gstatic.com"
     - geosite:private
     - geosite:category-ru
@@ -85,6 +86,8 @@ dns:
     "+.google.com":
       - system
     "+.googleapis.com":
+      - system
+    "+.googleusercontent.com":
       - system
     "+.gstatic.com":
       - system
@@ -204,9 +207,16 @@ proxy-providers:
 rules:
   # Вкл/выкл прямого туннеля для AI
   - DOMAIN-SUFFIX,gemini.google.com,AI-Select
+  - DOMAIN-SUFFIX,aistudio.google.com,AI-Select
+  - DOMAIN-SUFFIX,makersuite.google.com,AI-Select
   - DOMAIN-SUFFIX,generativelanguage.googleapis.com,AI-Select
+  - DOMAIN-SUFFIX,alkalimakersuite-pa.clients6.google.com,AI-Select
+  - DOMAIN-SUFFIX,alkalicore-pa.clients6.google.com,AI-Select
   - DOMAIN-SUFFIX,aisandbox-pa.googleapis.com,AI-Select
   - DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com,AI-Select
+  - DOMAIN-SUFFIX,accounts.google.com,AI-Select
+  - DOMAIN-SUFFIX,googleusercontent.com,AI-Select
+  - DOMAIN-KEYWORD,gemini,AI-Select
 
   # прямой торрент трафик 
   - PROCESS-NAME,com.utorrent.client,DIRECT
