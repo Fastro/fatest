@@ -89,6 +89,14 @@ dns:
       - system
     "+.googleusercontent.com":
       - system
+    "+.github.com":
+      - system
+    "+.githubusercontent.com":
+      - system
+    "+.githubassets.com":
+      - system
+    "+.github.io":
+      - system
     "+.gstatic.com":
       - system
     "geosite:geolocation-!cn":
@@ -228,9 +236,11 @@ rules:
   - GEOSITE,category-ads-all,AdBlock-Mode
   - RULE-SET,bld-agregator,AdBlock-Mode
   - RULE-SET,oisd_big,AdBlock-Mode
-  # Гитхаб через впн
-  - DOMAIN-SUFFIX,githubusercontent.com,Proxy-Select
-  - DOMAIN-SUFFIX,github.com,Proxy-Select
+  # GitHub directly: web, API, raw files, downloads and static assets
+  - DOMAIN-SUFFIX,github.com,DIRECT
+  - DOMAIN-SUFFIX,githubusercontent.com,DIRECT
+  - DOMAIN-SUFFIX,githubassets.com,DIRECT
+  - DOMAIN-SUFFIX,github.io,DIRECT
     
   # 1. Блокируем IPv6-подсети Telegram, чтобы приложение сразу шло по IPv4
   
