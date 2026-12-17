@@ -1,5 +1,5 @@
 mode: rule
-keep-alive-interval: 30
+keep-alive-interval: 10
 find-process-mode: strict
 external-controller: 127.0.0.1:9090
 secret: ""
@@ -128,9 +128,10 @@ proxy-groups:
     use:
       - free-tg-2
     url: https://speed.cloudflare.com/__down?bytes=5000
-    interval: 300
-    max-failed-times: 3
-    lazy: false
+    interval: 120
+    timeout: 1500
+    max-failed-times: 1
+    lazy: true
 
   # Вкл/Выкл AI сервисов
   - name: AI-Select
@@ -154,7 +155,7 @@ proxy-groups:
     icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Auto.png"
     url: http://www.gstatic.com/generate_204
     interval: 300
-    max-failed-times: 3
+    max-failed-times: 1
     tolerance: 50
     use:
       - masque-sub
@@ -169,7 +170,7 @@ proxy-groups:
     type: fallback
     url: http://www.gstatic.com/generate_204
     interval: 300
-    max-failed-times: 3
+    max-failed-times: 1
     use:
       - masque-sub
     icon: "https://raw.githubusercontent.com/Koolson/Qure/refs/heads/master/IconSet/Color/Available.png"
