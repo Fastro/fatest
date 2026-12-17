@@ -1,3 +1,4 @@
+# Config-dev version: 2026-12-17.1
 mode: rule
 keep-alive-interval: 30
 find-process-mode: strict
