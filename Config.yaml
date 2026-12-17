@@ -6,7 +6,7 @@ secret: ""
 allow-lan: true
 mixed-port: 7890
 bind-address: '*'
-ipv6: true
+ipv6: false
 unified-delay: true
 tcp-concurrent: true
 log-level: silent
@@ -139,7 +139,7 @@ proxy-groups:
     use:
       - free-tg-2
     url: https://speed.cloudflare.com/__down?bytes=5000
-    interval: 30
+    interval: 180
     timeout: 3000
     max-failed-times: 1
     lazy: true
